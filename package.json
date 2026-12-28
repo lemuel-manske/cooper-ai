@@ -1,0 +1,9 @@
+{
+  "name": "cooper-ai",
+  "version": "0.0.0",
+  "description": "Web MCP adapter for minhacooper.com.br",
+  "license": "MIT",
+  "author": "lemuel-manske",
+  "type": "commonjs",
+  "main": "index.js"
+}
