@@ -1,10 +1,41 @@
 import type { VtexMerchant } from './vtex-merchant.js';
+import type {
+  paths,
+  components,
+} from './generated/intelligent-search.js';
+
+type SearchParams = NonNullable<
+  paths['/product-search/{facets}']['get']['parameters']['query']
+>;
+
+type SearchResponse = components['schemas']['ProductSearch'];
 
 class VtexClient {
   constructor(
     private readonly merchant: VtexMerchant,
     private readonly transport: typeof fetch = fetch,
   ) {}
+
+  async search(params: SearchParams): Promise<SearchResponse> {
+    const query = new URLSearchParams();
+
+    const options = {
+      locale: this.merchant.locale,
+      sc: this.merchant.salesChannel,
+      regionId: this.merchant.regionId,
+      ...params,
+    };
+
+    for (const [key, value] of Object.entries(options)) {
+      if (value != null) {
+        query.set(key, String(value));
+      }
+    }
+
+    return await this.request(
+      `/api/intelligent-search/v1/product-search?${query}`,
+    ) as SearchResponse;
+  }
 
   private async request(
     path: string,
@@ -22,3 +53,4 @@ class VtexClient {
 }
 
 export { VtexClient };
+export type { SearchParams, SearchResponse };
