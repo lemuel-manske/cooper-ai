@@ -1,6 +1,5 @@
 import { ZodType } from 'zod';
 
-
 export interface Tool<I, O> {
   readonly name: string;
   readonly description: string;

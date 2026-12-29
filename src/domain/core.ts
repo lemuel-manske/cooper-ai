@@ -55,13 +55,4 @@ interface Merchant {
   baseUrl: string;
 }
 
-export type {
-  Cart,
-  CartItem,
-  Merchant,
-  Money,
-  Offer,
-  Preference,
-  PreferenceStore,
-  Product,
-}
+export type { Cart, CartItem, Merchant, Money, Offer, Preference, PreferenceStore, Product };

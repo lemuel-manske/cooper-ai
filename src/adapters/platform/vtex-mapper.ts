@@ -1,5 +1,10 @@
 import type { Product, Offer, Money, SearchResult, SearchInput } from '../../domain/index.js';
-import type { VtexProduct, VtexSeller, VtexSearchResponse, VtexSearchRequest } from './vtex-types.js';
+import type {
+  VtexProduct,
+  VtexSeller,
+  VtexSearchResponse,
+  VtexSearchRequest,
+} from './vtex-types.js';
 
 const DEFAULT_CURRENCY = 'BRL';
 
@@ -13,20 +18,14 @@ function mapMoney(value: number): Money {
 function mapSeller(seller: VtexSeller): Offer {
   const offer = seller.commertialOffer;
 
-  if (
-    !seller.sellerId ||
-    offer?.Price == null ||
-    offer.AvailableQuantity == null
-  ) {
+  if (!seller.sellerId || offer?.Price == null || offer.AvailableQuantity == null) {
     throw new Error('Invalid VTEX offer');
   }
 
   return {
     sellerId: seller.sellerId,
     price: mapMoney(offer.Price),
-    listPrice: offer.ListPrice != null
-      ? mapMoney(offer.ListPrice)
-      : undefined,
+    listPrice: offer.ListPrice != null ? mapMoney(offer.ListPrice) : undefined,
     available: offer.AvailableQuantity > 0,
   };
 }
@@ -41,7 +40,7 @@ function mapProduct(product: VtexProduct): Product[] {
     throw new Error('Missing VTEX product ID');
   }
 
-  return (product.items ?? []).map(item => {
+  return (product.items ?? []).map((item) => {
     const name = item.nameComplete ?? item.name ?? product.productName;
 
     if (!item.itemId || !name) {
@@ -64,9 +63,7 @@ function mapProduct(product: VtexProduct): Product[] {
 /**
  * Maps a {@link SearchInput} object to a {@link VtexSearchRequest} object.
  */
-function mapSearchRequest(
-  input: SearchInput,
-): VtexSearchRequest {
+function mapSearchRequest(input: SearchInput): VtexSearchRequest {
   if ('sku' in input) {
     throw new Error('Search by SKU is not supported yet');
   }
@@ -82,17 +79,13 @@ function mapSearchRequest(
 /**
  * Maps a {@link VtexSearchResponse} object to a {@link SearchResult} object.
  */
-function mapSearchResponse(
-  response: VtexSearchResponse,
-): SearchResult {
+function mapSearchResponse(response: VtexSearchResponse): SearchResult {
   const nextPage = response.pagination?.next?.index;
 
   return {
     products: (response.products ?? []).flatMap(mapProduct),
     total: response.recordsFiltered ?? 0,
-    nextCursor: nextPage != null
-      ? String(nextPage)
-      : undefined,
+    nextCursor: nextPage != null ? String(nextPage) : undefined,
   };
 }
 

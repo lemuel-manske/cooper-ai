@@ -14,11 +14,4 @@ type VtexSearchRequest = NonNullable<
 
 type VtexSearchResponse = components['schemas']['ProductSearch'];
 
-export type {
-  VtexOffer,
-  VtexProduct,
-  VtexSearchRequest,
-  VtexSearchResponse,
-  VtexSeller,
-  VtexSku,
-}
+export type { VtexOffer, VtexProduct, VtexSearchRequest, VtexSearchResponse, VtexSeller, VtexSku };

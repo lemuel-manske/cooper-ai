@@ -12,11 +12,7 @@ async function main(): Promise<void> {
 
   const client = new VtexClient(cooper);
 
-  const connector = new VtexConnector(
-    cooper,
-    client,
-    preferences
-  );
+  const connector = new VtexConnector(cooper, client, preferences);
 
   const transport = new WebMcpTransport();
   await transport.register(new SearchTool(connector));

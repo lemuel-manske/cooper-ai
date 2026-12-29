@@ -9,4 +9,4 @@ const M: VtexMerchant = {
   regionId: 'U1cjbWluaGFjb29wZXJzdXBlcmFndWF2ZXJkZWJsdW1lbmF1',
 };
 
-export { M }
+export { M };

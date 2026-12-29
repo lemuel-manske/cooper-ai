@@ -1,9 +1,6 @@
 import type { Product, Cart, Merchant, Preference } from './core.js';
 
-type SearchInput = (
-  | { query: string; tags?: string[] }
-  | { sku: string }
-) & {
+type SearchInput = ({ query: string; tags?: string[] } | { sku: string }) & {
   limit?: number;
   cursor?: string;
 };
@@ -62,4 +59,4 @@ export type {
   SearchInput,
   SearchResult,
   UpdateCartItemInput,
-}
+};

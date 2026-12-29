@@ -6,6 +6,4 @@ interface VtexMerchant extends Merchant {
   locale: string;
 }
 
-export {
-  type VtexMerchant
-};
+export { type VtexMerchant };

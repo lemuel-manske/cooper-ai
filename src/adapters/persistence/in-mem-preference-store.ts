@@ -1,4 +1,4 @@
-import { type Preference } from '../../domain/index.js'
+import { type Preference } from '../../domain/index.js';
 
 class InMemPreferenceStore {
   private preferences: Map<string, Preference> = new Map();
@@ -7,7 +7,7 @@ class InMemPreferenceStore {
 
   async get(...aliases: string[]): Promise<Preference | null> {
     for (const pref of this.preferences.values()) {
-      if (aliases.some(a => pref.aliases.includes(a))) {
+      if (aliases.some((a) => pref.aliases.includes(a))) {
         return pref;
       }
     }
@@ -15,9 +15,9 @@ class InMemPreferenceStore {
   }
 
   async list(): Promise<Preference[]> {
-    const asSet = new Set(this.preferences.values())
+    const asSet = new Set(this.preferences.values());
 
-    return Array.from(asSet)
+    return Array.from(asSet);
   }
 
   async set(preference: Preference): Promise<void> {
@@ -32,7 +32,7 @@ class InMemPreferenceStore {
     }
 
     for (const [k, v] of this.preferences.entries()) {
-      if (v !== preference && v.aliases.some(a => preference.aliases.includes(a))) {
+      if (v !== preference && v.aliases.some((a) => preference.aliases.includes(a))) {
         this.preferences.set(k, preference);
       }
     }
@@ -44,7 +44,7 @@ class InMemPreferenceStore {
         const obj = this.preferences.get(a);
 
         if (obj === undefined) {
-          throw new Error('invariant reached')
+          throw new Error('invariant reached');
         }
 
         await this.remove(...obj.aliases);
@@ -57,6 +57,4 @@ class InMemPreferenceStore {
   }
 }
 
-export {
-  InMemPreferenceStore,
-}
+export { InMemPreferenceStore };

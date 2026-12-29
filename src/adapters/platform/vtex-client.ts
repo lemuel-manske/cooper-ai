@@ -23,15 +23,12 @@ class VtexClient {
       }
     }
 
-    return await this.request(
+    return (await this.request(
       `/api/intelligent-search/v1/product-search?${query}`,
-    ) as VtexSearchResponse;
+    )) as VtexSearchResponse;
   }
 
-  private async request(
-    path: string,
-    init?: RequestInit,
-  ): Promise<unknown> {
+  private async request(path: string, init?: RequestInit): Promise<unknown> {
     const url = new URL(path, this.merchant.baseUrl);
     const response = await this.transport(url, init);
 

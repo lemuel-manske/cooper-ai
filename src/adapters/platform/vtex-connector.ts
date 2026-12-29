@@ -14,9 +14,7 @@ class VtexConnector implements Connector<VtexMerchant> {
   async search(input: SearchInput): Promise<SearchResult> {
     const params = mapSearchRequest(input);
 
-    return this.client
-      .search(params)
-      .then(mapSearchResponse);
+    return this.client.search(params).then(mapSearchResponse);
   }
 }
 
