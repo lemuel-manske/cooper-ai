@@ -17,10 +17,12 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
     "openapi-typescript": "^7.13.0",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "webmcp-types": "^0.2.1"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
