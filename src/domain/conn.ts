@@ -31,8 +31,8 @@ interface CartResult {
 }
 
 type NewPreferenceInput =
-  | { alias: string; sku: string; tags?: string[] }
-  | { alias: string; sku?: string; tags: string[] };
+  | { aliases: string[]; sku: string; tags?: string[] }
+  | { aliases: string[]; sku?: string; tags: string[] };
 
 interface PreferencesResult {
   entries: Preference[];
@@ -42,9 +42,12 @@ interface Connector<M extends Merchant = Merchant> {
   readonly merchant: M;
 
   search(input: SearchInput): Promise<SearchResult>;
-  addToCart(input: AddCartItemInput): Promise<CartResult>;
-  updateCart(input: UpdateCartItemInput): Promise<CartResult>;
-  removefromCart(ids: string[]): Promise<CartResult>;
+
+  getCart(): Promise<CartResult>;
+  addToCart(input: AddCartItemInput[]): Promise<CartResult>;
+  updateCart(input: UpdateCartItemInput[]): Promise<CartResult>;
+  removeFromCart(ids: string[]): Promise<CartResult>;
+
   getPreferences(aliases: string[]): Promise<PreferencesResult>;
   setPreferences(input: NewPreferenceInput[]): Promise<PreferencesResult>;
   removePreferences(aliases: string[]): Promise<PreferencesResult>;

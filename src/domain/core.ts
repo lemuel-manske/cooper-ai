@@ -36,17 +36,17 @@ interface CartItem {
 }
 
 interface Preference {
-  alias: string[];
+  aliases: string[];
   merchantId: string;
   sku?: string;
   tags?: string[];
 }
 
 interface PreferenceStore {
-  get(...alias: string[]): Promise<Preference | null>;
+  get(...aliases: string[]): Promise<Preference | null>;
   list(): Promise<Preference[]>;
   set(preference: Preference): Promise<void>;
-  remove(...alias: string[]): Promise<void>;
+  remove(...aliases: string[]): Promise<void>;
 }
 
 interface Merchant {
