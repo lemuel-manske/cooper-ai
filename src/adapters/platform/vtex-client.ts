@@ -4,7 +4,7 @@ import type { VtexSearchRequest, VtexSearchResponse } from './vtex-types.js';
 class VtexClient {
   constructor(
     private readonly merchant: VtexMerchant,
-    private readonly transport: typeof fetch = fetch,
+    private readonly transport: typeof fetch = globalThis.fetch.bind(globalThis),
   ) {}
 
   async search(params: VtexSearchRequest): Promise<VtexSearchResponse> {

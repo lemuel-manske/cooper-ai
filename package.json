@@ -11,11 +11,17 @@
   "main": "index.js",
   "scripts": {
     "test": "vitest",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "schemas:fetch": "bash scripts/fetch-schemas.sh",
     "schemas:generate": "openapi-typescript",
     "schemas:sync": "npm run schemas:fetch && npm run schemas:generate"
   },
   "devDependencies": {
+    "@lemuel-manske/config-eslint": "2.0.0",
+    "@lemuel-manske/config-prettier": "2.0.0",
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
     "openapi-typescript": "^7.13.0",

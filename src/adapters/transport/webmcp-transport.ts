@@ -21,13 +21,29 @@ export class WebMcpTransport implements Transport {
         inputSchema: z.toJSONSchema(tool.inputSchema),
 
         execute: async (input: unknown) => {
+          console.debug(`[${tool.name}] Input:`, input);
+        
           const result = tool.inputSchema.safeParse(input);
-
+        
           if (!result.success) {
             return { error: result.error.message };
           }
-
-          return tool.execute(result.data);
+        
+          try {
+            const output = await tool.execute(result.data);
+        
+            console.debug(`[${tool.name}] Output:`, output);
+        
+            return output;
+          } catch (error) {
+            console.error(`[${tool.name}] Execution failed:`, error);
+        
+            return {
+              error: error instanceof Error
+                ? error.message
+                : String(error)
+            };
+          }
         }
       },
       {
