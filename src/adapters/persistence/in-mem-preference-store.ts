@@ -5,9 +5,9 @@ class InMemPreferenceStore {
 
   constructor() {}
 
-  async get(...alias: string[]): Promise<Preference | null> {
+  async get(...aliases: string[]): Promise<Preference | null> {
     for (const pref of this.preferences.values()) {
-      if (alias.some(a => pref.alias.includes(a))) {
+      if (aliases.some(a => pref.aliases.includes(a))) {
         return pref;
       }
     }
@@ -15,18 +15,44 @@ class InMemPreferenceStore {
   }
 
   async list(): Promise<Preference[]> {
-    return Array.from(this.preferences.values());
+    const asSet = new Set(this.preferences.values())
+
+    return Array.from(asSet)
   }
 
   async set(preference: Preference): Promise<void> {
-    for (const a of preference.alias) {
+    for (const a of preference.aliases) {
       this.preferences.set(a, preference);
+    }
+
+    for (const key of this.preferences.keys()) {
+      if (!preference.aliases.includes(key) && this.preferences.get(key) === preference) {
+        this.preferences.delete(key);
+      }
+    }
+
+    for (const [k, v] of this.preferences.entries()) {
+      if (v !== preference && v.aliases.some(a => preference.aliases.includes(a))) {
+        this.preferences.set(k, preference);
+      }
     }
   }
 
-  async remove(...alias: string[]): Promise<void> {
-    for (const a of alias) {
-      this.preferences.delete(a);
+  async remove(...aliases: string[]): Promise<void> {
+    for (const a of aliases) {
+      if (this.preferences.has(a)) {
+        const obj = this.preferences.get(a);
+
+        if (obj === undefined) {
+          throw new Error('invariant reached')
+        }
+
+        await this.remove(...obj.aliases);
+
+        this.preferences.delete(a);
+
+        break;
+      }
     }
   }
 }
