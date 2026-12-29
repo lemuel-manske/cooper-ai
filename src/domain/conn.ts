@@ -43,14 +43,14 @@ interface Connector<M extends Merchant = Merchant> {
 
   search(input: SearchInput): Promise<SearchResult>;
 
-  getCart(): Promise<CartResult>;
-  addToCart(input: AddCartItemInput[]): Promise<CartResult>;
-  updateCart(input: UpdateCartItemInput[]): Promise<CartResult>;
-  removeFromCart(ids: string[]): Promise<CartResult>;
+  // getCart(): Promise<CartResult>;
+  // addToCart(input: AddCartItemInput[]): Promise<CartResult>;
+  // updateCart(input: UpdateCartItemInput[]): Promise<CartResult>;
+  // removeFromCart(ids: string[]): Promise<CartResult>;
 
-  getPreferences(aliases: string[]): Promise<PreferencesResult>;
-  setPreferences(input: NewPreferenceInput[]): Promise<PreferencesResult>;
-  removePreferences(aliases: string[]): Promise<PreferencesResult>;
+  // getPreferences(aliases: string[]): Promise<PreferencesResult>;
+  // setPreferences(input: NewPreferenceInput[]): Promise<PreferencesResult>;
+  // removePreferences(aliases: string[]): Promise<PreferencesResult>;
 }
 
 export type {
