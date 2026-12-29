@@ -1,0 +1,5 @@
+apis:
+  intelligent-search@v1:
+    root: ./schemas/intelligent-search-v1.json
+    x-openapi-ts:
+      output: ./src/adapters/platform/generated/intelligent-search.ts
