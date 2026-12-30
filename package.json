@@ -13,8 +13,8 @@
     "test": "vitest",
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
     "schemas:fetch": "bash scripts/fetch-schemas.sh",
     "schemas:generate": "openapi-typescript",
     "schemas:sync": "npm run schemas:fetch && npm run schemas:generate"
