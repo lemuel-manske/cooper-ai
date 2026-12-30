@@ -1,5 +1,11 @@
 import type { VtexMerchant } from './vtex-merchant.js';
-import type { VtexSearchRequest, VtexSearchResponse } from './vtex-types.js';
+import type {
+  VtexAddCartItemsRequest,
+  VtexOrderForm,
+  VtexSearchRequest,
+  VtexSearchResponse,
+  VtexUpdateCartItemsRequest,
+} from './vtex-types.js';
 
 class VtexClient {
   constructor(
@@ -26,6 +32,48 @@ class VtexClient {
     return (await this.request(
       `/api/intelligent-search/v1/product-search?${query}`,
     )) as VtexSearchResponse;
+  }
+
+  async getCart(): Promise<VtexOrderForm> {
+    return (await this.request('/api/checkout/pub/orderForm', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+    })) as VtexOrderForm;
+  }
+
+  async addCartItems(orderFormId: string, input: VtexAddCartItemsRequest): Promise<VtexOrderForm> {
+    return this.postOrderForm(
+      `/api/checkout/pub/orderForm/${encodeURIComponent(orderFormId)}/items`,
+      input,
+    );
+  }
+
+  async updateCartItems(
+    orderFormId: string,
+    input: VtexUpdateCartItemsRequest,
+  ): Promise<VtexOrderForm> {
+    return this.postOrderForm(
+      `/api/checkout/pub/orderForm/${encodeURIComponent(orderFormId)}/items/update`,
+      input,
+    );
+  }
+
+  async clearCart(orderFormId: string): Promise<VtexOrderForm> {
+    return this.postOrderForm(
+      `/api/checkout/pub/orderForm/${encodeURIComponent(orderFormId)}/items/removeAll`,
+      {},
+    );
+  }
+
+  private async postOrderForm(path: string, body: object): Promise<VtexOrderForm> {
+    return (await this.request(path, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
+    })) as VtexOrderForm;
   }
 
   private async request(path: string, init?: RequestInit): Promise<unknown> {

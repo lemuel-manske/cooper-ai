@@ -1,3 +1,7 @@
+import type {
+  components as CheckoutComponents,
+  paths as CheckoutPaths,
+} from './generated/checkout.js';
 import type { components, paths } from './generated/intelligent-search.js';
 
 type VtexProduct = components['schemas']['Product'];
@@ -14,4 +18,24 @@ type VtexSearchRequest = NonNullable<
 
 type VtexSearchResponse = components['schemas']['ProductSearch'];
 
-export type { VtexOffer, VtexProduct, VtexSearchRequest, VtexSearchResponse, VtexSeller, VtexSku };
+type VtexOrderForm = CheckoutComponents['schemas']['orderForm'];
+type VtexCartItem = NonNullable<VtexOrderForm['items']>[number];
+type VtexAddCartItemsRequest = NonNullable<
+  CheckoutPaths['/api/checkout/pub/orderForm/{orderFormId}/items']['post']['requestBody']
+>['content']['application/json'];
+type VtexUpdateCartItemsRequest = NonNullable<
+  CheckoutPaths['/api/checkout/pub/orderForm/{orderFormId}/items/update']['post']['requestBody']
+>['content']['application/json'];
+
+export type {
+  VtexAddCartItemsRequest,
+  VtexCartItem,
+  VtexOffer,
+  VtexOrderForm,
+  VtexProduct,
+  VtexSearchRequest,
+  VtexSearchResponse,
+  VtexSeller,
+  VtexSku,
+  VtexUpdateCartItemsRequest,
+};
