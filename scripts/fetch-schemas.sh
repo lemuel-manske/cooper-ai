@@ -10,3 +10,7 @@ mkdir -p schemas
 curl -fsSL \
   "${BASE}/VTEX%20-%20Intelligent%20Search%20API%20-%20v1.json" \
   -o schemas/intelligent-search-v1.json
+
+curl -fsSL \
+  "${BASE}/VTEX%20-%20Checkout%20API.json" \
+  -o schemas/checkout.json

@@ -3,3 +3,8 @@ apis:
     root: ./schemas/intelligent-search-v1.json
     x-openapi-ts:
       output: ./src/adapters/platform/generated/intelligent-search.ts
+
+  checkout@v1:
+    root: ./schemas/checkout.json
+    x-openapi-ts:
+      output: ./src/adapters/platform/generated/checkout.ts
