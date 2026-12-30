@@ -32,10 +32,11 @@ interface Connector<M extends Merchant = Merchant> {
 
   search(input: SearchInput): Promise<SearchResult>;
 
-  // getCart(): Promise<CartResult>;
-  // addToCart(input: AddCartItemInput[]): Promise<CartResult>;
-  // updateCart(input: UpdateCartItemInput[]): Promise<CartResult>;
-  // removeFromCart(ids: string[]): Promise<CartResult>;
+  getCart(): Promise<CartResult>;
+  addToCart(input: AddCartItemInput[]): Promise<CartResult>;
+  updateCart(input: UpdateCartItemInput[]): Promise<CartResult>;
+  removeFromCart(ids: string[]): Promise<CartResult>;
+  clearCart(): Promise<CartResult>;
 }
 
 export type {

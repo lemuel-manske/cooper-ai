@@ -1,4 +1,5 @@
 import type {
+  AddCartItemInput,
   CartItem,
   CartResult,
   Money,
@@ -6,14 +7,17 @@ import type {
   Product,
   SearchInput,
   SearchResult,
+  UpdateCartItemInput,
 } from '../../domain/index.js';
 import type {
+  VtexAddCartItemsRequest,
   VtexCartItem,
   VtexOrderForm,
   VtexProduct,
   VtexSeller,
   VtexSearchResponse,
   VtexSearchRequest,
+  VtexUpdateCartItemsRequest,
 } from './vtex-types.js';
 
 const DEFAULT_CURRENCY = 'BRL';
@@ -216,4 +220,85 @@ function mapCartResponse(response: VtexOrderForm, baseUrl: string): CartResult {
   };
 }
 
-export { mapCartResponse, mapProduct, mapSearchResponse, mapSearchRequest };
+function assertCartQuantity(quantity: number, minimum: number): void {
+  if (!Number.isInteger(quantity) || quantity < minimum || quantity > 2147483647) {
+    throw new Error('Invalid cart item quantity');
+  }
+}
+
+/**
+ * Maps a batch of {@link AddCartItemInput} objects to a {@link VtexAddCartItemsRequest}.
+ */
+function mapAddCartRequest(input: AddCartItemInput[]): VtexAddCartItemsRequest {
+  if (input.length === 0) {
+    throw new Error('No cart items provided');
+  }
+
+  const items = new Map<string, AddCartItemInput>();
+
+  for (const item of input) {
+    if (!item.sku.trim() || !item.sellerId.trim()) {
+      throw new Error('Missing SKU or seller ID');
+    }
+
+    assertCartQuantity(item.quantity, 1);
+
+    const key = JSON.stringify([item.sku, item.sellerId]);
+    const quantity = (items.get(key)?.quantity ?? 0) + item.quantity;
+
+    assertCartQuantity(quantity, 1);
+
+    items.set(key, { ...item, quantity });
+  }
+
+  return {
+    orderItems: Array.from(items.values(), (item, index) => ({
+      id: item.sku,
+      seller: item.sellerId,
+      quantity: item.quantity,
+      index,
+    })),
+  };
+}
+
+/**
+ * Resolves domain cart item IDs against the current VTEX item positions.
+ */
+function mapUpdateCartRequest(
+  input: UpdateCartItemInput[],
+  items: VtexCartItem[],
+): VtexUpdateCartItemsRequest {
+  if (input.length === 0) {
+    throw new Error('No cart items provided');
+  }
+
+  const seen = new Set<string>();
+
+  return {
+    orderItems: input.map(({ id, quantity }) => {
+      assertCartQuantity(quantity, 0);
+
+      if (seen.has(id)) {
+        throw new Error('Duplicate cart item ID');
+      }
+      seen.add(id);
+
+      const index = items.findIndex((item) => item.uniqueId === id);
+
+      if (index < 0) {
+        throw new Error(`Cart item not found: ${id}`);
+      }
+
+      return { index, quantity };
+    }),
+  };
+}
+
+export {
+  mapAddCartRequest,
+  mapCartResponse,
+  mapProduct,
+  mapSearchResponse,
+  mapSearchRequest,
+  mapUpdateCartRequest,
+};
