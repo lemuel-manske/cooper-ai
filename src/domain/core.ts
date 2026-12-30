@@ -24,15 +24,19 @@ interface Money {
 interface Cart {
   id: string;
   items: CartItem[];
+  subtotal?: Money;
+  discount?: Money; // positive amount deducted from subtotal
+  shipping?: Money;
   total: Money;
 }
 
 interface CartItem {
   id: string;
-  product: Product;
+  product: Pick<Product, 'id' | 'sku' | 'name' | 'brand' | 'imageUrl' | 'url'>;
   sellerId: string;
   quantity: number;
   unitPrice: Money;
+  lineTotal?: Money;
 }
 
 interface Merchant {
