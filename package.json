@@ -10,6 +10,7 @@
   },
   "main": "index.js",
   "scripts": {
+    "build:cooper": "npx esbuild src/entrypoints/cooper.ts --bundle --platform=browser --format=iife --outfile=extension/content.js",
     "test": "vitest",
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
