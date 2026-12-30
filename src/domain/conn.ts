@@ -1,4 +1,4 @@
-import type { Product, Cart, Merchant, Preference } from './core.js';
+import type { Product, Cart, Merchant } from './core.js';
 
 type SearchInput = ({ query: string; tags?: string[] } | { sku: string }) & {
   limit?: number;
@@ -27,14 +27,6 @@ interface CartResult {
   warnings?: string[];
 }
 
-type NewPreferenceInput =
-  | { aliases: string[]; sku: string; tags?: string[] }
-  | { aliases: string[]; sku?: string; tags: string[] };
-
-interface PreferencesResult {
-  entries: Preference[];
-}
-
 interface Connector<M extends Merchant = Merchant> {
   readonly merchant: M;
 
@@ -44,18 +36,12 @@ interface Connector<M extends Merchant = Merchant> {
   // addToCart(input: AddCartItemInput[]): Promise<CartResult>;
   // updateCart(input: UpdateCartItemInput[]): Promise<CartResult>;
   // removeFromCart(ids: string[]): Promise<CartResult>;
-
-  // getPreferences(aliases: string[]): Promise<PreferencesResult>;
-  // setPreferences(input: NewPreferenceInput[]): Promise<PreferencesResult>;
-  // removePreferences(aliases: string[]): Promise<PreferencesResult>;
 }
 
 export type {
   AddCartItemInput,
   CartResult,
   Connector,
-  NewPreferenceInput,
-  PreferencesResult,
   SearchInput,
   SearchResult,
   UpdateCartItemInput,

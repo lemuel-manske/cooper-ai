@@ -35,24 +35,10 @@ interface CartItem {
   unitPrice: Money;
 }
 
-interface Preference {
-  aliases: string[];
-  merchantId: string;
-  sku?: string;
-  tags?: string[];
-}
-
-interface PreferenceStore {
-  get(...aliases: string[]): Promise<Preference | null>;
-  list(): Promise<Preference[]>;
-  set(preference: Preference): Promise<void>;
-  remove(...aliases: string[]): Promise<void>;
-}
-
 interface Merchant {
   id: string;
   name: string;
   baseUrl: string;
 }
 
-export type { Cart, CartItem, Merchant, Money, Offer, Preference, PreferenceStore, Product };
+export type { Cart, CartItem, Merchant, Money, Offer, Product };
